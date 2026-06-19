@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vocabulary Trainer | אימון אוצר מילים</title>
+  <style>
+    :root{
+      --bg1:#f8fbff; --bg2:#fff7ed; --ink:#263238; --muted:#68737d;
+      --brand:#7c3aed; --brand2:#06b6d4; --good:#16a34a; --bad:#dc2626; --card:#ffffffd9;
+      --shadow:0 24px 70px rgba(53,45,91,.18); --radius:28px;
+    }
+    body.dark{
+      --bg1:#111827; --bg2:#1f2937; --ink:#f9fafb; --muted:#cbd5e1; --card:#111827dd;
+      --shadow:0 24px 70px rgba(0,0,0,.35);
+    }
+    body.dark .pill, body.dark .mode-card, body.dark .bigstat, body.dark .list, body.dark .choice, body.dark .logo{background:#1f2937;color:var(--ink);border-color:#374151}
+    body.dark .face{background:linear-gradient(135deg,#1f2937,#312e81);border-color:#4c1d95}
+    body.dark .back{background:linear-gradient(135deg,#164e63,#1f2937)}
+    body.dark .secondary, body.dark .danger{background:#1f2937}
+    body.dark .tag{background:#312e81;color:#ddd6fe}
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,'Noto Sans Hebrew',sans-serif;color:var(--ink);min-height:100vh;background:
+      radial-gradient(circle at 10% 10%, rgba(124,58,237,.18), transparent 30%),
+      radial-gradient(circle at 85% 15%, rgba(6,182,212,.18), transparent 28%),
+      linear-gradient(135deg,var(--bg1),var(--bg2));}
+    .wrap{width:min(1080px,94vw);margin:0 auto;padding:28px 0 50px}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center;margin-top:18px}.panel{background:var(--card);backdrop-filter: blur(14px);border:1px solid rgba(255,255,255,.7);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}.logo{display:inline-flex;gap:10px;align-items:center;padding:10px 14px;border-radius:999px;background:#fff;color:var(--brand);font-weight:800;box-shadow:0 8px 20px rgba(124,58,237,.12)}h1{font-size:clamp(32px,5vw,56px);margin:18px 0 10px;line-height:1.03}.lead{font-size:18px;color:var(--muted);line-height:1.65}.stats-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.pill{background:#fff;border:1px solid #ece8ff;border-radius:18px;padding:12px 16px;min-width:130px}.pill b{display:block;font-size:24px;color:var(--brand)}.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:18px;padding:14px 20px;font-weight:800;cursor:pointer;font-size:16px;transition:.2s;box-shadow:0 10px 25px rgba(0,0,0,.09)}.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}.secondary{background:#fff;color:var(--brand);border:1px solid #e8ddff}.danger{background:#fff;color:var(--bad);border:1px solid #fecaca}.good{background:#ecfdf5;color:var(--good);border:1px solid #bbf7d0}.bad{background:#fef2f2;color:var(--bad);border:1px solid #fecaca}.screen{display:none}.screen.active{display:block}.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px}.mode-card{padding:24px;border-radius:24px;background:#fff;border:2px solid transparent;cursor:pointer;transition:.2s;min-height:180px}.mode-card:hover{border-color:#c4b5fd;transform:translateY(-3px)}.mode-card .icon{font-size:38px}.topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px;flex-wrap:wrap}.progress{height:12px;background:#eee;border-radius:999px;overflow:hidden}.progress > div{height:100%;width:0%;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:.35s}.trainer-card{min-height:440px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}.trainer-card:before{content:"";position:absolute;inset:auto -20% -35% -20%;height:190px;background:linear-gradient(90deg,rgba(124,58,237,.14),rgba(6,182,212,.14));filter:blur(20px);border-radius:50%}.flash{width:min(560px,100%);height:270px;perspective:1000px;cursor:pointer;position:relative;z-index:1}.flash-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}.flash.flipped .flash-inner{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;background:linear-gradient(135deg,#fff,#f5f3ff);box-shadow:0 18px 40px rgba(64,48,120,.14);border:1px solid #ede9fe;display:grid;place-items:center;padding:28px}.back{transform:rotateY(180deg);background:linear-gradient(135deg,#ecfeff,#fff)}.word{font-size:clamp(34px,6vw,56px);font-weight:900;direction:ltr}.meaning{font-size:clamp(28px,5vw,46px);font-weight:900;color:var(--brand)}.hint{color:var(--muted);margin-top:12px}.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:min(760px,100%);position:relative;z-index:1}.choice{background:#fff;border:2px solid #ede9fe;border-radius:18px;padding:16px;font-size:18px;font-weight:800;cursor:pointer;transition:.18s;direction:ltr}.choice:hover{border-color:#a78bfa;transform:translateY(-1px)}.choice.correct{background:#ecfdf5;border-color:#86efac;color:#15803d}.choice.wrong{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}.sentence{font-size:clamp(24px,3.5vw,36px);font-weight:800;line-height:1.35;margin-bottom:28px;direction:ltr}.blank{display:inline-block;min-width:130px;border-bottom:4px solid var(--brand);color:var(--brand)}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.bigstat{background:#fff;border-radius:22px;padding:20px;text-align:center;border:1px solid #eee}.bigstat b{font-size:38px;color:var(--brand)}.list{background:#fff;border-radius:22px;padding:18px;border:1px solid #eee;max-height:260px;overflow:auto}.tag{display:inline-flex;margin:5px;padding:8px 10px;border-radius:999px;background:#f5f3ff;color:#5b21b6;font-weight:700;direction:ltr}.tiny{font-size:13px;color:var(--muted)}@media(max-width:760px){.hero,.mode-grid,.choice-grid,.summary-grid{grid-template-columns:1fr}.panel{padding:20px}.trainer-card{min-height:520px}.topbar{align-items:stretch}.btn{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="panel">
+          <div class="logo">✨ Vocabulary Trainer</div>
+          <h1>מתרגלים אוצר מילים בכיף</h1>
+          <p class="lead">כרטיסיות, השלמת משפטים, שמירת התקדמות וזיהוי מילים שצריך לחזק. הכול עובד גם בלי אינטרנט ושומר נתונים בדפדפן שלך.</p>
+          <div class="stats-row">
+            <div class="pill"><b id="totalWords">0</b>מילים במאגר</div>
+            <div class="pill"><b id="allSessions">0</b>אימונים שבוצעו</div>
+            <div class="pill"><b id="weakCount">0</b>מילים לחיזוק</div>
+            <div class="pill"><b id="bestRate">0%</b>אחוז הצלחה כללי</div>
+          </div>
+          <div class="btns"><button class="btn primary" onclick="showMode()">התחלת אימון</button><button class="btn secondary" onclick="showDashboard()">דשבורד אישי</button><button class="btn secondary" onclick="toggleDark()">מצב כהה / בהיר</button><button class="btn secondary" onclick="resetProgress()">איפוס התקדמות</button></div>
+        </div>
+        <div class="panel">
+          <h2>איך זה עובד?</h2>
+          <p class="lead">בחרי מצב אימון. מילים שטעית בהן בשני אימונים ברצף יקבלו עדיפות באימון הבא.</p>
+          <div class="progress"><div id="masterProgress"></div></div><p class="tiny">התקדמות כללית לפי תשובות נכונות לאורך כל האימונים.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mode" class="screen"><div class="panel"><div class="topbar"><h2>בחרי סוג אימון</h2><button class="btn secondary" onclick="goHome()">חזרה</button></div><div class="mode-grid"><div class="mode-card" onclick="startTraining('flash')"><div class="icon">🃏</div><h2>כרטיסיות</h2><p>English בצד הראשון, עברית בצד השני. אחרי ההיפוך מסמנים ידעתי / לא ידעתי.</p></div><div class="mode-card" onclick="startTraining('sentence')"><div class="icon">🧩</div><h2>השלמת משפטים</h2><p>משפטים קצרים ברמת Advanced B עם 4 אפשרויות בחירה.</p></div></div></div></section>
+
+    <section id="dashboard" class="screen">
+      <div class="panel">
+        <div class="topbar"><h2>📊 דשבורד אישי</h2><button class="btn secondary" onclick="goHome()">חזרה</button></div>
+        <div class="summary-grid">
+          <div class="bigstat"><b id="dashAttempts">0</b><br>סה״כ תשובות</div>
+          <div class="bigstat"><b id="dashAccuracy">0%</b><br>דיוק כללי</div>
+          <div class="bigstat"><b id="dashWeak">0</b><br>מילים שדורשות חיזוק</div>
+        </div>
+        <h3>10 המילים החלשות ביותר</h3>
+        <div class="list" id="dashWeakList"></div>
+        <h3>10 המילים החזקות ביותר</h3>
+        <div class="list" id="dashStrongList"></div>
+      </div>
+    </section>
+
+    <section id="train" class="screen"><div class="panel trainer-card"><div style="width:100%"><div class="topbar"><div><b id="modeTitle"></b><div class="tiny" id="sessionMeta"></div></div><button class="btn danger" onclick="finishTraining()">סיים אימון</button></div><div class="progress"><div id="sessionProgress"></div></div><div id="exerciseArea" style="margin-top:26px"></div></div></div></section>
+
+    <section id="summary" class="screen"><div class="panel"><h2>סיכום האימון</h2><div class="summary-grid"><div class="bigstat"><b id="sumTested">0</b><br>מילים שנבחנת עליהן</div><div class="bigstat"><b id="sumCorrect">0</b><br>תשובות נכונות</div><div class="bigstat"><b id="sumRate">0%</b><br>אחוז הצלחה</div></div><h3>טעויות באימון הזה</h3><div class="list" id="mistakesList"></div><h3>מילים שלא הצלחת גם בשני האימונים הקודמים</h3><div class="list" id="repeatWeakList"></div><div class="btns"><button class="btn primary" onclick="showMode()">אימון נוסף</button><button class="btn secondary" onclick="goHome()">עמוד הבית</button></div></div></section>
+  </div>
+<script>
+const VOCAB = [{"id": 1, "en": "add up to", "he": "להסתכם ב־"}, {"id": 2, "en": "blow up", "he": "להתפוצץ / לנפח"}, {"id": 3, "en": "calm down", "he": "להירגע"}, {"id": 4, "en": "come apart", "he": "להתפרק"}, {"id": 5, "en": "come down with", "he": "לחלות ב־"}, {"id": 6, "en": "count on", "he": "לסמוך על"}, {"id": 7, "en": "end up", "he": "בסופו של דבר / למצוא את עצמך"}, {"id": 8, "en": "figure out", "he": "להבין / לפענח"}, {"id": 9, "en": "fill in", "he": "למלא (פרטים חסרים)"}, {"id": 10, "en": "fill out", "he": "למלא טופס"}, {"id": 11, "en": "give up", "he": "לוותר"}, {"id": 12, "en": "get over", "he": "להתגבר על"}, {"id": 13, "en": "go over", "he": "לעבור על / לבדוק"}, {"id": 14, "en": "hand in", "he": "להגיש"}, {"id": 15, "en": "hold on", "he": "להמתין / להחזיק מעמד"}, {"id": 16, "en": "keep on", "he": "להמשיך"}, {"id": 17, "en": "look after", "he": "לטפל ב־"}, {"id": 18, "en": "look for", "he": "לחפש"}, {"id": 19, "en": "look forward to", "he": "לצפות ל־ / לחכות בקוצר רוח ל־"}, {"id": 20, "en": "make up", "he": "להמציא / להשלים / להתפייס"}, {"id": 21, "en": "put off", "he": "לדחות"}, {"id": 22, "en": "run out of", "he": "להיגמר מ־ / להישאר בלי"}, {"id": 23, "en": "switch on", "he": "להדליק"}, {"id": 24, "en": "switch off", "he": "לכבות"}, {"id": 25, "en": "turn on", "he": "להדליק"}, {"id": 26, "en": "turn off", "he": "לכבות"}, {"id": 27, "en": "turn down", "he": "להנמיך / לסרב"}, {"id": 28, "en": "warm up", "he": "להתחמם / לעשות חימום"}, {"id": 29, "en": "work out", "he": "להתאמן / לפתור / להסתדר"}, {"id": 30, "en": "Analyze", "he": "לנתח / לבחון ; לְנַתֵחַ מֵידָע"}, {"id": 31, "en": "Assess", "he": "להעריך"}, {"id": 32, "en": "Assume", "he": "להניח"}, {"id": 33, "en": "Concept", "he": "מושג"}, {"id": 34, "en": "Context", "he": "הֶקשֵׁר"}, {"id": 35, "en": "Criteria", "he": "קריטריונים"}, {"id": 36, "en": "Define", "he": "להגדיר"}, {"id": 37, "en": "Demonstrate", "he": "להפגין, להראות / להפגין, להדגים"}, {"id": 38, "en": "Derive", "he": "לשאוב, לגזור"}, {"id": 39, "en": "Distribute", "he": "להפיץ, לחלק"}, {"id": 40, "en": "Establish", "he": "להקים, לייסד"}, {"id": 41, "en": "Evidence", "he": "ראיה, הוכחה / ראיות"}, {"id": 42, "en": "Identify", "he": "לזהות / לזהות, להזדהות"}, {"id": 43, "en": "Indicate", "he": "לציין, להצביע על / להצביע על, להעיד"}, {"id": 44, "en": "Interpret", "he": "לפרש / לפרש, לתרגם, להסביר"}, {"id": 45, "en": "Justify", "he": "להצדיק / להצדיק, לנמק"}, {"id": 46, "en": "Maintain", "he": "לשמור, לתחזק / לתחזק"}, {"id": 47, "en": "Occur", "he": "להתרחש"}, {"id": 48, "en": "Proceed", "he": "להתקדם, להמשיך"}, {"id": 49, "en": "Require", "he": "לדרוש"}, {"id": 50, "en": "Significant", "he": "משמעותי"}, {"id": 51, "en": "Structure", "he": "מבנה"}, {"id": 52, "en": "Theory", "he": "תיאוריה"}, {"id": 53, "en": "Valid", "he": "בתוקף, תקף"}, {"id": 54, "en": "Vary", "he": "לגוון, להשתנות"}, {"id": 55, "en": "dare", "he": "להעז"}, {"id": 56, "en": "harm", "he": "להזיק"}, {"id": 57, "en": "suit", "he": "להתאים"}, {"id": 58, "en": "warn", "he": "להזהיר"}, {"id": 59, "en": "guarantee", "he": "להתחייב, להבטיח, אחריות, ערובה"}, {"id": 60, "en": "imagine", "he": "לדמיין"}, {"id": 61, "en": "continue", "he": "להמשיך"}, {"id": 62, "en": "distant", "he": "רחוק, מרוחק"}, {"id": 63, "en": "brief", "he": "קצר"}, {"id": 64, "en": "neglect", "he": "להזניח"}, {"id": 65, "en": "explosive", "he": "חומר נפץ, נפיץ, רגיש, מועד לפורענות"}, {"id": 66, "en": "caution", "he": "להזהיר, זהירות, אזהרה"}, {"id": 67, "en": "Justice", "he": "צדק"}, {"id": 68, "en": "brilliance", "he": "זוהר, חריפות שכל"}, {"id": 69, "en": "liberation", "he": "שחרור"}, {"id": 70, "en": "universal", "he": "עולמי"}, {"id": 71, "en": "creative", "he": "יצירתי"}, {"id": 72, "en": "addictive", "he": "ממכר"}, {"id": 73, "en": "marginal", "he": "שולי, גבולי"}, {"id": 74, "en": "blaze", "he": "ללהוט, לבעור"}, {"id": 75, "en": "foster", "he": "לעודד, לטפח"}, {"id": 76, "en": "breed", "he": "לגדל, להתרבות"}, {"id": 77, "en": "condemn", "he": "להרשיע, לגנות"}, {"id": 78, "en": "breadth", "he": "גודל, רוחב, עומק"}, {"id": 79, "en": "Racism", "he": "גזענות"}, {"id": 80, "en": "wealth", "he": "עושר, שפע"}, {"id": 81, "en": "tourism", "he": "תיירות"}, {"id": 82, "en": "survive", "he": "לשרוד"}, {"id": 83, "en": "explore", "he": "לחקור, לגלות"}, {"id": 84, "en": "contain", "he": "להכיל"}, {"id": 85, "en": "colonize", "he": "ליישב, להקים מושבה ב-"}, {"id": 86, "en": "Cognitive", "he": "שיכלי , מחשבתי"}, {"id": 87, "en": "perception", "he": "תפיסה, הבנה"}, {"id": 88, "en": "executive function", "he": "תפקודים ניהוליים"}, {"id": 89, "en": "process (v.)", "he": "לעבד"}, {"id": 90, "en": "accumulate", "he": "לצבור, לאגור"}, {"id": 91, "en": "associated with", "he": "קשור ל"}, {"id": 92, "en": "preliminary", "he": "ראשוני / ראשוני; לא סופי"}, {"id": 93, "en": "mechanism", "he": "מכניזם, מנגנון"}, {"id": 94, "en": "consequences", "he": "השלכות, תוצאות"}, {"id": 95, "en": "influence", "he": "השפעה"}, {"id": 96, "en": "expectation", "he": "ציפייה"}, {"id": 97, "en": "response", "he": "תגובה"}, {"id": 98, "en": "motivation", "he": "achievement"}, {"id": 99, "en": "obstacle", "he": "מכשול"}, {"id": 100, "en": "failure", "he": "כישלון"}, {"id": 101, "en": "success", "he": "הצלחה"}, {"id": 102, "en": "predict", "he": "לנבא, לחזות"}, {"id": 103, "en": "outcome", "he": "תוצאה"}, {"id": 104, "en": "relevance", "he": "רלוונטיות"}, {"id": 105, "en": "identity", "he": "זהות"}, {"id": 106, "en": "conclusion", "he": "מסקנה"}, {"id": 107, "en": "factor", "he": "גורם"}, {"id": 108, "en": "tendency", "he": "נטייה, מגמה"}, {"id": 109, "en": "attitude", "he": "גישה, יחס"}, {"id": 110, "en": "evaluate", "he": "להעריך, לאמוד"}, {"id": 111, "en": "reaction", "he": "תגובה"}, {"id": 112, "en": "mental state", "he": "מצב נפשי"}, {"id": 113, "en": "decision-making", "he": "קבלת החלטות"}, {"id": 114, "en": "coping", "he": "התמודדות"}, {"id": 115, "en": "underestimate", "he": "להמעיט בערכו"}, {"id": 116, "en": "legislation", "he": "חקיקה"}, {"id": 117, "en": "reduction", "he": "הפחתה, הקטנה, צמצום"}, {"id": 118, "en": "route", "he": "דרך, נתיב"}, {"id": 119, "en": "essential", "he": "חיוני, הכרחי"}, {"id": 120, "en": "financial", "he": "כספי, פיננסי"}, {"id": 121, "en": "economical", "he": "כלכלי, חסכוני"}, {"id": 122, "en": "pillar", "he": "עמוד, עמוד תווך"}, {"id": 123, "en": "prove", "he": "להוכיח"}, {"id": 124, "en": "improve", "he": "לשפר, להשתפר"}, {"id": 125, "en": "debate", "he": "ויכוח, דיון"}, {"id": 126, "en": "suburb", "he": "פרבר"}, {"id": 127, "en": "elicit", "he": "להוציא, להפיק"}, {"id": 128, "en": "outcry", "he": "זעקה, מחאה"}, {"id": 129, "en": "lack of", "he": "מחסור"}, {"id": 130, "en": "policy", "he": "מדיניות"}, {"id": 131, "en": "findings", "he": "ממצאים / תוצאות"}, {"id": 132, "en": "figures", "he": "נתונים, מספרים"}, {"id": 133, "en": "to strive for", "he": "לשאוף ל"}, {"id": 134, "en": "dropout", "he": "לנשור"}, {"id": 135, "en": "rate", "he": "שיעור (כמות), קצב"}, {"id": 136, "en": "isolation", "he": "בידוד,הפרדה"}, {"id": 137, "en": "indicator", "he": "מדד, סמן"}, {"id": 138, "en": "envy", "he": "קנאה"}, {"id": 139, "en": "windfall", "he": "מציאה"}, {"id": 140, "en": "medical", "he": "רפואי, תרופתי"}, {"id": 141, "en": "populace", "he": "אוכלוסייה"}, {"id": 142, "en": "gain", "he": "להרוויח, להשיג"}, {"id": 143, "en": "disruptive", "he": "מפריע, משבש"}, {"id": 144, "en": "bestow", "he": "להעניק, להקנות"}, {"id": 145, "en": "adapt", "he": "להתאים, להסתגל"}, {"id": 146, "en": "data", "he": "נתונים, מידע"}, {"id": 147, "en": "records", "he": "רשומות"}, {"id": 148, "en": "poverty", "he": "עוני, דלות"}, {"id": 149, "en": "Enhance", "he": "להגדיל, להגביר"}, {"id": 150, "en": "Promote", "he": "לקדם, להעלות"}, {"id": 151, "en": "Contribute", "he": "לתרום"}, {"id": 152, "en": "Challenge", "he": "לאתגר, אתגר"}, {"id": 153, "en": "Emphasize", "he": "להדגיש, להבליט"}, {"id": 154, "en": "Impactful", "he": "בר השפעה"}, {"id": 155, "en": "Acquire", "he": "לרכוש, להשיג"}, {"id": 156, "en": "Conduct", "he": "לערוך, לנהל, התנהגות"}, {"id": 157, "en": "Distinguish", "he": "להבחין, להבדיל"}, {"id": 158, "en": "Generate", "he": "ליצור, לחולל"}, {"id": 159, "en": "Expand", "he": "להרחיב, להתפשט"}, {"id": 160, "en": "Reveal", "he": "לגלות, לחשוף"}, {"id": 161, "en": "Affect", "he": "להשפיע"}, {"id": 162, "en": "Clarify", "he": "להבהיר"}, {"id": 163, "en": "implication", "he": "השלכה, משמעות משתמעת"}, {"id": 164, "en": "correlation", "he": "מתאם, קשר הדדי"}, {"id": 165, "en": "intervention", "he": "התערבות"}, {"id": 166, "en": "prevalent", "he": "נפוץ, רווח"}, {"id": 167, "en": "constraint", "he": "מגבלה, אילוץ"}, {"id": 168, "en": "inherent", "he": "טבוע, מובנה"}, {"id": 169, "en": "subsequent", "he": "שבא לאחר מכן, עוקב"}, {"id": 170, "en": "notion", "he": "רעיון, תפיסה"}, {"id": 171, "en": "assumption", "he": "הנחה"}, {"id": 172, "en": "validity", "he": "תוקף"}, {"id": 173, "en": "constitute", "he": "להוות"}, {"id": 174, "en": "underlying", "he": "בסיסי, סמוי, שנמצא מתחת לפני השטח"}, {"id": 175, "en": "substantial", "he": "משמעותי, ניכר"}, {"id": 176, "en": "ambiguous", "he": "דו-משמעי, לא ברור"}, {"id": 177, "en": "framework", "he": "מסגרת תאורטית / מבנית"}, {"id": 178, "en": "inconsistent", "he": "לא עקבי"}, {"id": 179, "en": "consequence", "he": "תוצאה, השלכה"}, {"id": 180, "en": "facilitate", "he": "להקל, לאפשר, לסייע ל־"}, {"id": 181, "en": "diminish", "he": "להפחית, להקטין"}, {"id": 182, "en": "maxim", "he": "פתגם; עיקרון כללי"}, {"id": 183, "en": "setback", "he": "כישלון זמני; נסיגה"}, {"id": 184, "en": "hedonic", "he": "קשור להנאה או תחושת אושר"}, {"id": 185, "en": "scarcity", "he": "מחסור; נדירות"}, {"id": 186, "en": "attain", "he": "להשיג"}, {"id": 187, "en": "valuation", "he": "הערכת ערך"}, {"id": 188, "en": "hypothesis", "he": "השערה מחקרית"}, {"id": 189, "en": "preregistered", "he": "שנרשם מראש לפני ביצוע המחקר"}, {"id": 190, "en": "replication", "he": "שחזור מחקר"}, {"id": 191, "en": "robust", "he": "חזק; יציב; מהימן"}, {"id": 192, "en": "phenomenon", "he": "תופעה"}, {"id": 193, "en": "adaptive", "he": "מסתגל; מועיל להתמודדות"}, {"id": 194, "en": "cognitive dissonance", "he": "דיסוננס קוגניטיבי"}, {"id": 195, "en": "devalue", "he": "להפחית מערך"}, {"id": 196, "en": "irrelevant", "he": "לא רלוונטי"}, {"id": 197, "en": "ultimately", "he": "בסופו של דבר"}, {"id": 198, "en": "bias", "he": "הטיה"}, {"id": 199, "en": "commitment", "he": "מחויבות"}, {"id": 200, "en": "corroborate", "he": "לאשש; לחזק באמצעות ראיות"}];
+const POS = {"1": "verb", "2": "verb", "3": "verb", "4": "verb", "5": "verb", "6": "verb", "7": "noun", "8": "verb", "9": "verb", "10": "verb", "11": "verb", "12": "verb", "13": "verb", "14": "verb", "15": "verb", "16": "verb", "17": "verb", "18": "verb", "19": "verb", "20": "verb", "21": "verb", "22": "verb", "23": "verb", "24": "verb", "25": "verb", "26": "verb", "27": "verb", "28": "verb", "29": "verb", "30": "verb", "31": "verb", "32": "verb", "33": "noun", "34": "noun", "35": "noun", "36": "verb", "37": "verb", "38": "verb", "39": "verb", "40": "verb", "41": "noun", "42": "verb", "43": "verb", "44": "verb", "45": "verb", "46": "verb", "47": "verb", "48": "verb", "49": "verb", "50": "adj", "51": "noun", "52": "noun", "53": "adj", "54": "verb", "55": "verb", "56": "verb", "57": "verb", "58": "verb", "59": "verb", "60": "verb", "61": "verb", "62": "adj", "63": "adj", "64": "verb", "65": "adj", "66": "verb", "67": "noun", "68": "noun", "69": "noun", "70": "adj", "71": "adj", "72": "adj", "73": "adj", "74": "verb", "75": "verb", "76": "verb", "77": "verb", "78": "noun", "79": "noun", "80": "noun", "81": "noun", "82": "verb", "83": "verb", "84": "verb", "85": "verb", "86": "adj", "87": "noun", "88": "noun", "89": "verb", "90": "verb", "91": "adj", "92": "adj", "93": "noun", "94": "noun", "95": "noun", "96": "noun", "97": "noun", "98": "noun", "99": "noun", "100": "noun", "101": "noun", "102": "verb", "103": "noun", "104": "noun", "105": "noun", "106": "noun", "107": "noun", "108": "noun", "109": "noun", "110": "verb", "111": "noun", "112": "noun", "113": "noun", "114": "noun", "115": "verb", "116": "noun", "117": "noun", "118": "noun", "119": "adj", "120": "adj", "121": "adj", "122": "noun", "123": "verb", "124": "verb", "125": "noun", "126": "noun", "127": "verb", "128": "noun", "129": "phrase", "130": "noun", "131": "noun", "132": "noun", "133": "verb", "134": "verb", "135": "noun", "136": "noun", "137": "noun", "138": "noun", "139": "noun", "140": "noun", "141": "noun", "142": "verb", "143": "adj", "144": "verb", "145": "verb", "146": "noun", "147": "noun", "148": "noun", "149": "verb", "150": "verb", "151": "verb", "152": "verb", "153": "verb", "154": "adj", "155": "verb", "156": "verb", "157": "verb", "158": "verb", "159": "verb", "160": "verb", "161": "verb", "162": "verb", "163": "noun", "164": "noun", "165": "noun", "166": "adj", "167": "noun", "168": "adj", "169": "adj", "170": "noun", "171": "noun", "172": "noun", "173": "verb", "174": "adj", "175": "adj", "176": "adj", "177": "noun", "178": "adj", "179": "noun", "180": "verb", "181": "verb", "182": "noun", "183": "noun", "184": "adj", "185": "noun", "186": "verb", "187": "noun", "188": "noun", "189": "adj", "190": "noun", "191": "adj", "192": "noun", "193": "adj", "194": "noun", "195": "verb", "196": "adj", "197": "noun", "198": "noun", "199": "noun", "200": "verb"};
+const STORE_KEY = 'lc_vocab_trainer_v1';
+let state = loadState();
+let current = null;
+let session = null;
+let answered = false;
+let sentenceCycle = JSON.parse(localStorage.getItem('lc_sentence_cycle_v1')||'{}');
+
+const specificSentences = {
+ 'add up to':['The small changes may ___ a major improvement by the end of the year.','These expenses ___ more than we expected.'],
+ 'blow up':['The argument might ___ if nobody tries to listen calmly.','The scientist warned that the balloon could ___ near the heat.'],
+ 'calm down':['Take a deep breath and try to ___ before answering.','The teacher helped the class ___ after the alarm.'],
+ 'come apart':['The old notebook began to ___ after years of use.','Without careful planning, the project may ___ under pressure.'],
+ 'come down with':['She might ___ the flu if she does not rest.','Several students ___ a cold after the trip.'],
+ 'count on':['You can ___ reliable data when making a serious decision.','The team knew they could ___ their leader.'],
+ 'end up':['Without a clear plan, you may ___ wasting valuable time.','Many students ___ changing their first idea.'],
+ 'figure out':['We need to ___ why the results changed.','Can you ___ the meaning from the context?'],
+ 'fill in':['Please ___ the missing information before you submit the form.','Students had to ___ the blanks in the paragraph.'],
+ 'fill out':['You must ___ this application before the interview.','It took ten minutes to ___ the survey.'],
+ 'give up':['Do not ___ after one difficult exercise.','He refused to ___ on his long-term goal.'],
+ 'get over':['It took her a while to ___ the disappointment.','The team had to ___ several obstacles.'],
+ 'go over':['Let us ___ the main points before the exam.','The manager wanted to ___ the report again.'],
+ 'hand in':['Students must ___ their essays by Sunday.','She forgot to ___ the assignment on time.'],
+ 'hold on':['Please ___ while I check the answer.','The climber had to ___ until help arrived.'],
+ 'keep on':['If you ___ practicing, your vocabulary will improve.','The researcher decided to ___ collecting data.'],
+ 'look after':['Who will ___ the children during the meeting?','The nurse helped ___ the patient.'],
+ 'look for':['Researchers often ___ patterns in the data.','I need to ___ a better explanation.'],
+ 'look forward to':['I ___ hearing your presentation tomorrow.','They ___ starting the new course.'],
+ 'make up':['The writer had to ___ a believable example.','Several small tasks ___ the final project.'],
+ 'put off':['Do not ___ studying until the last night.','They decided to ___ the meeting.'],
+ 'run out of':['We may ___ time if we discuss every detail.','The group ___ paper during the activity.'],
+ 'switch on':['Please ___ the computer before class begins.','She forgot to ___ the lights.'],
+ 'switch off':['You should ___ your phone during the exam.','He asked everyone to ___ the projector.'],
+ 'turn on':['Can you ___ the lamp near the desk?','The assistant will ___ the microphone.'],
+ 'turn off':['Please ___ the air conditioner when you leave.','He forgot to ___ the oven.'],
+ 'turn down':['The company had to ___ the offer.','Please ___ the music so we can focus.'],
+ 'warm up':['Athletes should ___ before intense exercise.','The class used an easy question to ___.'],
+ 'work out':['We need to ___ a solution together.','She likes to ___ after school.']
+};
+const sentenceFrames = {
+ verb: [
+  'Researchers often ___ evidence before they reach a conclusion.',
+  'Students should learn how to ___ information from context.',
+  'The article tries to ___ why this problem matters.',
+  'A good paragraph can ___ the main idea clearly.',
+  'The committee decided to ___ the new program next semester.',
+  'Teachers can ___ learning by giving focused practice.',
+  'The study aims to ___ the connection between effort and success.',
+  'It is difficult to ___ a claim without reliable evidence.'
+ ],
+ noun: [
+  "The article discusses the ___ behind the researchers\' decision.",
+  'This paragraph gives a clear example of ___ in everyday life.',
+  'The lecture focused on the ___ of education in modern society.',
+  'A strong essay needs evidence, structure, and a clear ___.',
+  'The report presents the ___ in a simple and organized way.',
+  "Social media can change people\'s ___ of success.",
+  'The teacher asked us to explain the ___ in our own words.',
+  'The study measured the ___ after the new program began.'
+ ],
+ adj: [
+  'The evidence was ___ enough to support the main claim.',
+  'This issue is ___ because it affects many people.',
+  'The first results were only ___, so more research was needed.',
+  'A good answer should be clear, focused, and ___.',
+  'The change had a ___ effect on the whole community.',
+  'The sentence was ___, so students understood it in different ways.',
+  'The researcher avoided making an ___ conclusion too early.',
+  'The problem became more ___ after the new data was published.'
+ ],
+ phrase: [
+  'There was a ___ clear evidence, so the conclusion was weak.',
+  'The main problem was a ___ reliable information.',
+  'Because of a ___ time, the team had to choose quickly.',
+  'The article points to a ___ support for students in small towns.'
+ ]
+};
+function loadState(){try{return JSON.parse(localStorage.getItem(STORE_KEY)) || {sessions:[], totals:{}}}catch(e){return {sessions:[], totals:{}}}}
+function saveState(){localStorage.setItem(STORE_KEY, JSON.stringify(state)); localStorage.setItem('lc_sentence_cycle_v1', JSON.stringify(sentenceCycle));}
+function $(id){return document.getElementById(id)}
+function switchScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); $(id).classList.add('active'); updateHome();}
+function goHome(){switchScreen('home')} function showMode(){switchScreen('mode')}
+function updateHome(){
+ $('totalWords').textContent=VOCAB.length; $('allSessions').textContent=state.sessions.length; $('weakCount').textContent=getRepeatWeakIds(state.sessions).length;
+ const total = Object.values(state.totals).reduce((a,x)=>a+(x.attempts||0),0), correct=Object.values(state.totals).reduce((a,x)=>a+(x.correct||0),0);
+ const rate = total ? Math.round(correct/total*100) : 0;
+ $('masterProgress').style.width = rate+'%';
+ if($('bestRate')) $('bestRate').textContent = rate + '%';
+}
+function resetProgress(){ if(confirm('לאפס את כל ההתקדמות והסטטיסטיקות?')){state={sessions:[],totals:{}}; sentenceCycle={}; saveState(); updateHome();}}
+function getRepeatWeakIds(sessions){ if(sessions.length<2) return []; let a=sessions[sessions.length-1], b=sessions[sessions.length-2]; return VOCAB.filter(w => (a.results[w.id]?.wrong||0)>0 && (b.results[w.id]?.wrong||0)>0).map(w=>w.id);}
+function weightedPick(){
+ const weak = new Set(getRepeatWeakIds(state.sessions)); let pool=[];
+ VOCAB.forEach(w=>{let weight=weak.has(w.id)?5:1; for(let i=0;i<weight;i++) pool.push(w)});
+ return pool[Math.floor(Math.random()*pool.length)];
+}
+function startTraining(mode){ session={mode, started:new Date().toISOString(), tested:0, correct:0, results:{}, mistakes:[]}; switchScreen('train'); $('modeTitle').textContent = mode==='flash'?'🃏 אימון כרטיסיות':'🧩 השלמת משפטים'; nextExercise();}
+function record(word, ok){
+ session.tested++; if(ok) session.correct++;
+ if(!session.results[word.id]) session.results[word.id]={correct:0,wrong:0,en:word.en,he:word.he};
+ session.results[word.id][ok?'correct':'wrong']++;
+ if(!state.totals[word.id]) state.totals[word.id]={correct:0,attempts:0,en:word.en,he:word.he};
+ state.totals[word.id].attempts++; if(ok) state.totals[word.id].correct++;
+ if(!ok) session.mistakes.push(word);
+ saveState(); updateSessionMeta();
+}
+function updateSessionMeta(){ $('sessionMeta').textContent = `נבחנו: ${session.tested} | נכונות: ${session.correct}`; $('sessionProgress').style.width = Math.min(100,(session.correct/Math.max(1,session.tested))*100)+'%';}
+function nextExercise(){ answered=false; current=weightedPick(); updateSessionMeta(); session.mode==='flash'?renderFlash(current):renderSentence(current);}
+function renderFlash(w){ $('exerciseArea').innerHTML = `<div class="flash" onclick="this.classList.toggle('flipped')"><div class="flash-inner"><div class="face"><div><div class="word">${escapeHtml(w.en)}</div><div class="hint">לחצי כדי לראות את הפירוש בעברית</div></div></div><div class="face back"><div><div class="meaning">${escapeHtml(w.he)}</div><div class="hint">סמני אם ידעת</div></div></div></div></div><div class="btns" style="justify-content:center;margin-top:24px"><button class="btn good" onclick="flashAnswer(true)">ידעתי</button><button class="btn bad" onclick="flashAnswer(false)">לא ידעתי</button></div>`;}
+function flashAnswer(ok){ if(answered) return; answered=true; record(current, ok); setTimeout(nextExercise,450);}
+function makeSentence(w){
+ const key=w.en.toLowerCase().replace(' (v.)','').trim();
+ let arr=specificSentences[key];
+ if(!arr){ const kind = POS[w.id] || 'noun'; arr = sentenceFrames[kind] || sentenceFrames.noun; }
+ let idx = sentenceCycle[key] || 0; sentenceCycle[key]=(idx+1)%arr.length;
+ let s=arr[idx%arr.length];
+ return s.replace('___', '<span class="blank">_____</span>');
+}
+function choicesFor(w){ let opts=[w.en]; let candidates=VOCAB.filter(x=>x.id!==w.id).sort(()=>Math.random()-.5); for(let x of candidates){ if(opts.length>=4) break; if(!opts.map(o=>o.toLowerCase()).includes(x.en.toLowerCase())) opts.push(x.en);} return opts.sort(()=>Math.random()-.5);}
+function renderSentence(w){ let choices=choicesFor(w); $('exerciseArea').innerHTML=`<div class="sentence">${makeSentence(w)}</div><div class="choice-grid">${choices.map(c=>`<button class="choice" onclick="chooseSentence(this, '${encodeURIComponent(c)}')">${escapeHtml(c)}</button>`).join('')}</div><div class="hint" id="feedback"></div>`;}
+function chooseSentence(btn, enc){ if(answered) return; answered=true; const val=decodeURIComponent(enc); const ok=val.toLowerCase()===current.en.toLowerCase(); document.querySelectorAll('.choice').forEach(b=>{ if(b.textContent.toLowerCase()===current.en.toLowerCase()) b.classList.add('correct');}); if(!ok) btn.classList.add('wrong'); $('feedback').innerHTML = ok ? 'נכון! 🎉' : `התשובה הנכונה: <b dir="ltr">${escapeHtml(current.en)}</b>`; record(current, ok); setTimeout(nextExercise, ok?700:1300);}
+function finishTraining(){ if(!session || session.tested===0){showMode();return;} state.sessions.push(session); if(state.sessions.length>30) state.sessions=state.sessions.slice(-30); saveState(); renderSummary(); switchScreen('summary');}
+function renderSummary(){ const rate=Math.round(session.correct/Math.max(1,session.tested)*100); $('sumTested').textContent=session.tested; $('sumCorrect').textContent=session.correct; $('sumRate').textContent=rate+'%';
+ const uniqueMistakes=[...new Map(session.mistakes.map(w=>[w.id,w])).values()]; $('mistakesList').innerHTML= uniqueMistakes.length? uniqueMistakes.map(w=>`<span class="tag">${escapeHtml(w.en)} — ${escapeHtml(w.he)}</span>`).join(''):'<p>אין טעויות באימון הזה. מושלם ✨</p>';
+ const weak = getRepeatWeakIds(state.sessions).map(id=>VOCAB.find(w=>w.id===id)).filter(Boolean); $('repeatWeakList').innerHTML= weak.length? weak.map(w=>`<span class="tag">${escapeHtml(w.en)} — ${escapeHtml(w.he)}</span>`).join(''):'<p>אין מילים שנכשלו בשני אימונים רצופים.</p>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+function toggleDark(){
+ document.body.classList.toggle('dark');
+ localStorage.setItem('lc_vocab_dark_v1', document.body.classList.contains('dark') ? '1' : '0');
+}
+if(localStorage.getItem('lc_vocab_dark_v1')==='1') document.body.classList.add('dark');
+
+function showDashboard(){ renderDashboard(); switchScreen('dashboard'); }
+function renderDashboard(){
+ const items = VOCAB.map(w=>{
+  const t = state.totals[w.id] || {attempts:0, correct:0};
+  const wrong = Math.max(0,(t.attempts||0)-(t.correct||0));
+  const rate = t.attempts ? Math.round((t.correct||0)/t.attempts*100) : 0;
+  return {...w, attempts:t.attempts||0, correct:t.correct||0, wrong, rate};
+ });
+ const total = items.reduce((a,x)=>a+x.attempts,0);
+ const correct = items.reduce((a,x)=>a+x.correct,0);
+ $('dashAttempts').textContent = total;
+ $('dashAccuracy').textContent = total ? Math.round(correct/total*100)+'%' : '0%';
+ $('dashWeak').textContent = getRepeatWeakIds(state.sessions).length;
+ const weak = items.filter(x=>x.attempts>0).sort((a,b)=>(b.wrong-a.wrong)||(a.rate-b.rate)).slice(0,10);
+ const strong = items.filter(x=>x.attempts>=2).sort((a,b)=>(b.rate-a.rate)||(b.correct-a.correct)).slice(0,10);
+ $('dashWeakList').innerHTML = weak.length ? weak.map(w=>`<span class="tag">${escapeHtml(w.en)} — ${escapeHtml(w.he)} (${w.rate}%)</span>`).join('') : '<p>עדיין אין מספיק נתונים.</p>';
+ $('dashStrongList').innerHTML = strong.length ? strong.map(w=>`<span class="tag">${escapeHtml(w.en)} — ${escapeHtml(w.he)} (${w.rate}%)</span>`).join('') : '<p>אחרי כמה תשובות נכונות תופיע כאן רשימה.</p>';
+}
+
+updateHome();
+</script>
+</body>
+</html>
